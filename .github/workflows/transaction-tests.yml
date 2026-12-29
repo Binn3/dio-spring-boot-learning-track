@@ -1,0 +1,33 @@
+name: Transaction Validation Tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: 05-spring-ai
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Grant execution permission
+        run: chmod +x gradlew
+
+      - name: Run transaction tests
+        run: ./gradlew test --tests "dio.budgeting.TransactionTest"
