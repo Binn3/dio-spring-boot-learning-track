@@ -83,3 +83,67 @@ Run the application and tests:
 
 - Educational final project focused on AI plus architectural discipline.
 - External provider integration tests may require active credentials.
+ 
+
+---
+
+## Project Improvements
+
+This project was enhanced with domain-level transaction validation and automated unit testing.
+
+### Transaction Validation
+
+The Transaction class now validates financial data before creating a transaction:
+
+- Rejects null, empty, or blank descriptions.
+- Rejects zero-value transactions.
+- Requires a valid transaction category.
+- Preserves support for negative amounts.
+
+### Automated Unit Tests
+
+JUnit 5 tests were added to verify valid transactions and invalid input scenarios.
+
+### Continuous Integration
+
+GitHub Actions was configured to automatically compile the project and execute transaction validation tests using Java 25 and Gradle.
+
+### Test Results
+
+- Build status: SUCCESSFUL
+- Gradle execution time: 39 seconds
+- Workflow duration: 54 seconds
+
+To run the transaction unit tests locally:
+
+```bash
+./gradlew test --tests "dio.budgeting.TransactionTest"
+```
+
+### Technologies Used
+
+- Java 25
+- Spring Boot
+- Spring AI
+- OpenAI API
+- Gradle
+- Lombok
+- JUnit 5
+- GitHub Actions
+- Docker
+- MySQL
+
+### Learning Outcomes
+
+This challenge provided practical experience with:
+
+- Domain-Driven Design (DDD).
+- Business rule validation.
+- Exception handling.
+- Automated unit testing.
+- Continuous Integration (CI).
+- Artificial intelligence integration with Spring Boot.
+
+### Credits
+
+Based on the original DIO Spring Boot Learning Track, with additional transaction validation and automated testing improvements implemented by Binn3.
